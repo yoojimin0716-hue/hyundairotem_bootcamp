@@ -222,3 +222,27 @@ $RECYCLE.BIN/
 # local only
 .conda/
 시험_연습장/
+
+# 큰 데이터 파일
+pro13ml_classification/train_bank.csv
+
+# YOLO 데이터셋 · 학습 결과 · 실행 생성물 (yolo11n.pt와 기존에 올린 runs/detect/val은 계속 추적됨)
+pro17yolo/AquariumData/
+pro17yolo/flower_dataset/
+pro17yolo/*.zip
+pro17yolo/runs/
+pro17yolo/seg_min_out/
+pro17yolo/seg_outputs/
+pro17yolo/yolo11n-*.pt
+pro17yolo/output_*.jpg
+pro17yolo/yolo4_result.jpg
+pro17yolo/yolo5_outok.jpg
+pro17yolo/yolo_imgs/out2.jpg
+pro17yolo/confusion_matrix.png
+pro17yolo/*.mp3
+pro17yolo/description_log.txt
+pro17yolo/yolo3_obj_stat.csv
+pro17yolo/yolo4_log.txt
+
+# Notion 정리 초안
+ptcnn_*.md
