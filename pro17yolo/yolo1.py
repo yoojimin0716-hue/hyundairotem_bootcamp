@@ -105,3 +105,46 @@ print('mAP50 : ', metrics.box.map50)
 print('mAP50-95 : ', metrics.box.map)
 print('mAP75 : ', metrics.box.map75)
 print('----------------------------------------------------------------')
+
+# 감지된 이미지에 박스 채우기 
+
+image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)  # OpenCV는 BGR 형식을 사용하므로 변환
+
+dog_detected = False
+
+for result in results:
+    try:
+        for box in result.boxes:    # 감지된 객체들의 바운딩 박스 
+            # print(box)
+            x1,y1,x2,y2 = map(int, box.xyxy[0])  # 바운딩 박스 좌표 추출
+            print(f"바운딩 박스 좌표: ({x1}, {y1}), ({x2}, {y2})")
+
+            label = result.names[int(box.cls[0])]
+            print(label)
+            print('box.conf[0] : ', box.conf[0])
+            confidence = box.conf[0].item() 
+            print('confidence : ', confidence)
+
+            if label == 'dog' and confidence > 0.4:
+                dog_detected = True
+
+
+            # 박스 그리기 
+            cv2.rectangle(image, (x1, y1), (x2,y2), (0,225,0),2)  # 초록색 박스
+
+            # 클래스, 신뢰도 텍스트 출력 
+            cv2.putText(image, f"{label} {confidence:.2f}", (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
+
+
+
+
+    except Exception as e:
+        print(f"결과 처리 중 오류 발생: {e}") 
+
+plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+plt.axis('off')
+plt.show()
+
+# 감지 결과 이미지 파일로 저장 
+cv2.imwrite('output.jpg', image)
+    
