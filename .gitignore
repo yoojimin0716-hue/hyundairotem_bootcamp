@@ -246,3 +246,7 @@ pro17yolo/yolo4_log.txt
 
 # Notion 정리 초안
 ptcnn_*.md
+
+# YOLO 트래킹 입력 영상·결과 영상 (용량 큼)
+pro17yolo/*.mp4
+pro17yolo/outputs/
